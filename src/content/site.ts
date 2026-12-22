@@ -1,0 +1,96 @@
+import type {
+  ExperienceEntry,
+  LearningFocus,
+  NavItem,
+  Profile,
+  SkillGroup,
+  SocialLink,
+} from "@/types/content";
+
+export const profile = {
+  name: "Probir Ghosh",
+  monogram: "PG",
+  role: "Full-Stack Developer",
+  statement:
+    "Full-Stack Developer with 3+ years of experience as a Web Development Instructor at Programming Hero.",
+  coreStack: [
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Prisma",
+  ],
+} satisfies Profile;
+
+export const navigation = [
+  { label: "About", href: "/#about", index: "01" },
+  { label: "Skills", href: "/#skills", index: "02" },
+  { label: "Experience", href: "/#experience", index: "03" },
+  { label: "Learning", href: "/#learning", index: "04" },
+  { label: "Projects", href: "/#projects", index: "05" },
+  { label: "Contact", href: "/#contact", index: "06" },
+] satisfies readonly NavItem[];
+
+export const socialLinks = [
+  {
+    label: "LinkedIn",
+    handle: "probirghoshdev",
+    href: "https://linkedin.com/in/probirghoshdev/",
+    icon: "linkedin",
+  },
+  {
+    label: "GitHub",
+    handle: "probirghoshdev",
+    href: "https://github.com/probirghoshdev",
+    icon: "github",
+  },
+] satisfies readonly SocialLink[];
+
+export const about = {
+  title: "About Me",
+  intro:
+    "I'm Probir Ghosh, a Full-Stack Developer with 3+ years of experience as a Web Development Instructor at Programming Hero.",
+  body: [
+    "I work with JavaScript and TypeScript, React and Next.js for the frontend, Node.js and Express.js on the server, and PostgreSQL with Prisma for data.",
+  ],
+  ledger: [
+    { label: "Role", value: "Full-Stack Developer" },
+    {
+      label: "Experience",
+      value: "3+ years as a Web Development Instructor at Programming Hero",
+    },
+    {
+      label: "Core stack",
+      value:
+        "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, PostgreSQL, Prisma",
+    },
+  ],
+} as const;
+
+export const skillGroups = [
+  { id: "languages", label: "Languages", items: ["JavaScript", "TypeScript"] },
+  { id: "frontend", label: "Frontend", items: ["React", "Next.js"] },
+  { id: "backend", label: "Backend", items: ["Node.js", "Express.js"] },
+  { id: "data", label: "Data", items: ["PostgreSQL", "Prisma"] },
+] satisfies readonly SkillGroup[];
+
+export const experience = {
+  title: "Professional Experience",
+  entries: [
+    {
+      role: "Web Development Instructor",
+      organisation: "Programming Hero",
+      duration: "3+ years",
+      highlights: [],
+    },
+  ],
+} satisfies { title: string; entries: readonly ExperienceEntry[] };
+
+export const learning = {
+  title: "Learning Journey",
+  subtitle: "Current focus",
+  items: [] as readonly LearningFocus[],
+};
