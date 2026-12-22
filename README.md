@@ -1,34 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Probir Ghosh — Portfolio
 
-## Getting Started
+Single-page portfolio for Probir Ghosh, Full-Stack Developer. Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui.
 
-First, run the development server:
+Live: _pending first deployment_
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # local dev server
+npm run build      # production build
+npm run start      # serve the production build
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint
+npm run test       # vitest
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All profile facts live in `src/content`, never in components. Empty arrays render a designed fallback state rather than filler.
 
-## Learn More
+| File | Contents |
+| --- | --- |
+| `src/content/site.ts` | Profile, navigation, social links, skills, experience, learning focus |
+| `src/content/projects.ts` | Project list (empty at launch) |
+| `src/types/content.ts` | Types for every content object |
 
-To learn more about Next.js, take a look at the following resources:
+### Adding experience highlights
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`experience.entries[0].highlights` is `[]` until verified bullets are supplied. Add them and they render as a numbered editorial list:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+highlights: [
+  "Verified responsibility or outcome.",
+  "Another verified responsibility or outcome.",
+],
+```
 
-## Deploy on Vercel
+### Adding learning focus areas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`learning.items` is `[]`. Add 3–4 entries to replace the "Learning notes coming soon" state:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+items: [
+  { title: "Topic", note: "One short sentence on what you are working through." },
+],
+```
+
+### Adding a project
+
+Add one object to `src/content/projects.ts`. Ordering is featured-first, then `order`, then `year`:
+
+```ts
+{
+  id: "stable-key",
+  title: "Project name",
+  summary: "One or two sentences.",
+  year: "2026",
+  role: "Full-Stack Developer",
+  stack: ["Next.js", "PostgreSQL"],
+  links: { live: "https://...", repo: "https://..." },
+  order: 1,
+}
+```
+
+The Projects section switches from the empty state to the populated list automatically. No section code changes.
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, OG URLs, sitemap, robots |
+
+Falls back to `http://localhost:3000` when unset. Set it to the production origin on Vercel.
+
+## Deploy
+
+```bash
+vercel --prod
+```
+
+Set `NEXT_PUBLIC_SITE_URL` to the deployment origin in the Vercel project before promoting to production.
+
+## Accuracy rules
+
+- No invented projects, metrics, employers, dates, responsibilities, or testimonials.
+- Contact is LinkedIn and GitHub only: no email address, no contact form.
+- Projects ship empty until real work exists.
