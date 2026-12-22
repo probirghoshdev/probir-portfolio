@@ -81,7 +81,7 @@ test.describe("portfolio", () => {
   test("renders the confirmed learning focus areas without mastery claims", async ({ page }) => {
     const learningItems = [
       ["Advanced TypeScript", "Advanced types, generics, type safety, and maintainable code."],
-      ["Next.js", "App Router, Server Components, and modern full-stack development."],
+      ["Next.js App Router", "App Router, Server Components, and modern full-stack development."],
       [
         "Backend Architecture",
         "Node.js, Express.js, REST API design, and scalable backend development.",
@@ -110,6 +110,10 @@ test.describe("portfolio", () => {
       await expect(learning.getByRole("heading", { name: title })).toBeVisible();
       await expect(learning.getByText(note)).toBeVisible();
     }
+
+    const skills = page.locator("#skills");
+    await expect(skills).not.toContainText("Drizzle");
+    await expect(learning).toContainText("Drizzle");
   });
 
   test("learning content remains readable without horizontal overflow across widths", async ({

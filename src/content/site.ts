@@ -105,7 +105,7 @@ export const learning = {
       note: "Advanced types, generics, type safety, and maintainable code.",
     },
     {
-      title: "Next.js",
+      title: "Next.js App Router",
       note: "App Router, Server Components, and modern full-stack development.",
     },
     {

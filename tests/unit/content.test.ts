@@ -45,7 +45,7 @@ describe("content guardrails", () => {
         note: "Advanced types, generics, type safety, and maintainable code.",
       },
       {
-        title: "Next.js",
+        title: "Next.js App Router",
         note: "App Router, Server Components, and modern full-stack development.",
       },
       {
@@ -76,6 +76,14 @@ describe("content guardrails", () => {
   it("keeps skills to the confirmed stack", () => {
     const items = skillGroups.flatMap((group) => group.items).sort();
     expect(items).toEqual([...profile.coreStack].sort());
+  });
+
+  it("keeps Drizzle ORM in Learning Journey and out of professional skills", () => {
+    const learningContent = JSON.stringify(learning);
+    const skillContent = JSON.stringify([...profile.coreStack, ...skillGroups]);
+
+    expect(learningContent).toContain("Drizzle ORM");
+    expect(skillContent).not.toContain("Drizzle ORM");
   });
 
   it("does not expose an email or contact form", () => {
