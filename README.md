@@ -2,7 +2,9 @@
 
 Single-page personal portfolio for Probir Ghosh, Full-Stack Developer. Built with Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui, Motion, and Lucide React.
 
-Live: _pending first deployment_
+Live: https://probir-portfolio.vercel.app
+
+Repo: https://github.com/probirghoshdev/probir-portfolio
 
 ## Commands
 
