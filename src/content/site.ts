@@ -98,6 +98,31 @@ export const experience = {
 
 export const learning = {
   title: "Learning Journey",
-  subtitle: "Current focus",
-  items: [] as readonly LearningFocus[],
+  subtitle: "Current learning focus",
+  items: [
+    {
+      title: "Advanced TypeScript",
+      note: "Advanced types, generics, type safety, and maintainable code.",
+    },
+    {
+      title: "Next.js",
+      note: "App Router, Server Components, and modern full-stack development.",
+    },
+    {
+      title: "Backend Architecture",
+      note: "Node.js, Express.js, REST API design, and scalable backend development.",
+    },
+    {
+      title: "Database Engineering",
+      note: "PostgreSQL, relational database design, normalization, and query optimization.",
+    },
+    {
+      title: "ORM & Data Access",
+      note: "Prisma ORM and Drizzle ORM, database querying, schema management, and type-safe data access.",
+    },
+    {
+      title: "Authentication & Authorization",
+      note: "Secure authentication workflows and access control.",
+    },
+  ] satisfies readonly LearningFocus[],
 };

@@ -2,7 +2,7 @@
 
 **Status:** Approved — Phase 1 implemented  
 **Workspace:** `D:\l2b8-next-level-web-dev\career-rebuild\probir-portfolio`  
-**Current state:** Single-page portfolio implemented with Next.js 16.5.3, TypeScript, Tailwind CSS v4, shadcn/ui, Motion, and Lucide React. Verified experience responsibilities are published; Projects and Learning launch in their designed empty states, and learning focus items remain to be supplied.  
+**Current state:** Single-page portfolio implemented with Next.js 16.5.3, TypeScript, Tailwind CSS v4, shadcn/ui, Motion, and Lucide React. Verified experience responsibilities and the six current learning focus areas are published; Projects launch in its designed empty state.  
 **Supersedes:** The previous project-case-study plan. Existing GitHub repositories are explicitly excluded from this portfolio.
 
 ---

@@ -53,13 +53,9 @@ Keep this content limited to verified information. The batch context (approximat
 
 ### Learning focus areas
 
-`learning.items` is `[]`. Add 3–4 entries to replace the fallback state:
+`learning.items` contains the six confirmed current learning focus areas in `src/content/site.ts`. Each entry has a `title` and a concise `note`; the Learning Journey section renders them as an editorial list.
 
-```ts
-items: [
-  { title: "Topic", note: "One short, accurate sentence about the current focus." },
-],
-```
+Keep these entries framed as active learning, not professional expertise or mastery. Do not add certifications, achievements, proficiency ratings, or learning milestones without confirmation.
 
 ### Adding a project
 
@@ -109,5 +105,5 @@ Falls back to `http://localhost:3000` in local development. Set it to the produc
 ## Verification
 
 - `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:e2e`, `npm run build`
-- E2E covers section presence, verified experience content, project empty state, theme persistence, mobile sheet navigation, anchor offset, 404, reduced motion, and axe checks in both themes.
+- E2E covers section presence, verified experience content, confirmed learning focus areas, project empty state, theme persistence, mobile sheet navigation, anchor offset, 404, reduced motion, and axe checks in both themes.
 - Playwright is configured to use the installed Chrome channel, so no browser download is required on this machine.

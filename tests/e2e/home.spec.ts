@@ -78,6 +78,66 @@ test.describe("portfolio", () => {
     }
   });
 
+  test("renders the confirmed learning focus areas without mastery claims", async ({ page }) => {
+    const learningItems = [
+      ["Advanced TypeScript", "Advanced types, generics, type safety, and maintainable code."],
+      ["Next.js", "App Router, Server Components, and modern full-stack development."],
+      [
+        "Backend Architecture",
+        "Node.js, Express.js, REST API design, and scalable backend development.",
+      ],
+      [
+        "Database Engineering",
+        "PostgreSQL, relational database design, normalization, and query optimization.",
+      ],
+      [
+        "ORM & Data Access",
+        "Prisma ORM and Drizzle ORM, database querying, schema management, and type-safe data access.",
+      ],
+      ["Authentication & Authorization", "Secure authentication workflows and access control."],
+    ] as const;
+
+    await page.goto("/");
+
+    const learning = page.locator("#learning");
+
+    await expect(learning.getByRole("heading", { name: "Learning Journey" })).toBeVisible();
+    await expect(learning.getByText("Current learning focus")).toBeVisible();
+    await expect(learning.getByText("Learning notes coming soon.")).toHaveCount(0);
+    await expect(learning).not.toContainText(/mastery|expert|certified|certification/i);
+
+    for (const [title, note] of learningItems) {
+      await expect(learning.getByRole("heading", { name: title })).toBeVisible();
+      await expect(learning.getByText(note)).toBeVisible();
+    }
+  });
+
+  test("learning content remains readable without horizontal overflow across widths", async ({
+    page,
+  }) => {
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+
+      const learning = page.locator("#learning");
+      await learning.scrollIntoViewIfNeeded();
+
+      await expect(
+        learning.getByRole("heading", { name: "Authentication & Authorization" }),
+      ).toBeVisible();
+      await expect(
+        learning.getByText(
+          "Prisma ORM and Drizzle ORM, database querying, schema management, and type-safe data access.",
+        ),
+      ).toBeVisible();
+
+      const hasHorizontalOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(hasHorizontalOverflow).toBe(false);
+    }
+  });
+
   test("theme toggle switches themes and persists the choice", async ({ page }) => {
     await page.goto("/");
 

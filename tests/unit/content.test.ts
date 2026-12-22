@@ -36,8 +36,41 @@ describe("content guardrails", () => {
     expect(serialized).not.toMatch(/taught all|mentored all|reached all/i);
   });
 
-  it("does not invent learning entries", () => {
-    expect(learning.items).toEqual([]);
+  it("publishes only the confirmed learning focus areas", () => {
+    expect(learning.title).toBe("Learning Journey");
+    expect(learning.subtitle).toBe("Current learning focus");
+    expect(learning.items).toEqual([
+      {
+        title: "Advanced TypeScript",
+        note: "Advanced types, generics, type safety, and maintainable code.",
+      },
+      {
+        title: "Next.js",
+        note: "App Router, Server Components, and modern full-stack development.",
+      },
+      {
+        title: "Backend Architecture",
+        note: "Node.js, Express.js, REST API design, and scalable backend development.",
+      },
+      {
+        title: "Database Engineering",
+        note: "PostgreSQL, relational database design, normalization, and query optimization.",
+      },
+      {
+        title: "ORM & Data Access",
+        note: "Prisma ORM and Drizzle ORM, database querying, schema management, and type-safe data access.",
+      },
+      {
+        title: "Authentication & Authorization",
+        note: "Secure authentication workflows and access control.",
+      },
+    ]);
+  });
+
+  it("does not present learning topics as expertise or credentials", () => {
+    const serialized = JSON.stringify(learning);
+
+    expect(serialized).not.toMatch(/mastery|expert|certified|certification/i);
   });
 
   it("keeps skills to the confirmed stack", () => {
