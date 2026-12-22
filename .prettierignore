@@ -9,3 +9,6 @@ blob-report
 package-lock.json
 next-env.d.ts
 PROJECT_PLAN.md
+AGENTS.md
+.commandcode
+.env.example
