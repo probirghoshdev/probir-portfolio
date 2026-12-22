@@ -45,18 +45,11 @@ All profile facts live in `src/content`; no facts are embedded in components. Em
 
 ## Adding content
 
-### Experience highlights
+### Experience content
 
-`experience.entries[0].highlights` is `[]` until verified bullets are supplied. Add 2–3 and they render as a numbered editorial list:
+`experience.entries[0]` contains the verified Programming Hero role, the `3+ years` duration, the two support-session windows, and six responsibilities. `highlights` renders as the numbered editorial list; `supportHours` renders in the metadata column.
 
-```ts
-highlights: [
-  "Verified responsibility or outcome.",
-  "Another verified responsibility or outcome.",
-],
-```
-
-Do not add responsibilities, dates, or outcomes until Probir has verified them.
+Keep this content limited to verified information. The batch context (approximately 7 student batches, each with nearly 5,000 enrolled learners) must not be converted into a direct student-reach claim or a total of 35,000 learners. Do not add dates, totals, or outcomes without confirmation.
 
 ### Learning focus areas
 
@@ -116,5 +109,5 @@ Falls back to `http://localhost:3000` in local development. Set it to the produc
 ## Verification
 
 - `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:e2e`, `npm run build`
-- E2E covers section presence, project empty state, theme persistence, mobile sheet navigation, anchor offset, 404, reduced motion, and axe checks in both themes.
+- E2E covers section presence, verified experience content, project empty state, theme persistence, mobile sheet navigation, anchor offset, 404, reduced motion, and axe checks in both themes.
 - Playwright is configured to use the installed Chrome channel, so no browser download is required on this machine.

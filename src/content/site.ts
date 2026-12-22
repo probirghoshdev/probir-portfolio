@@ -83,7 +83,15 @@ export const experience = {
       role: "Web Development Instructor",
       organisation: "Programming Hero",
       duration: "3+ years",
-      highlights: [],
+      supportHours: ["11:00 AM–1:00 PM", "9:00 PM–11:00 PM"],
+      highlights: [
+        "Conducted dedicated student support sessions to guide learners, answer technical questions, and help students overcome learning challenges.",
+        "Assisted students with web development and coding problems during live sessions through practical, hands-on explanations.",
+        "Reviewed student assignments and provided constructive feedback to improve code quality and problem-solving skills.",
+        "Conducted end-of-course mock interviews to help students prepare for technical interviews and evaluate their understanding.",
+        "Maintained regular communication with students, particularly those falling behind, to support their learning progress.",
+        "Worked across approximately 7 student batches, each with nearly 5,000 enrolled learners.",
+      ],
     },
   ],
 } satisfies { title: string; entries: readonly ExperienceEntry[] };

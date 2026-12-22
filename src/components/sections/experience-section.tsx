@@ -26,6 +26,16 @@ export function ExperienceSection() {
                 <p className="mt-3 font-mono text-[0.8125rem] text-muted-foreground">
                   {entry.organisation}
                 </p>
+                {entry.supportHours?.length ? (
+                  <div className="mt-6 border-t border-border/60 pt-4">
+                    <p className="label-mono text-muted-foreground">Support sessions</p>
+                    <ul className="mt-2 space-y-1 font-mono text-xs text-foreground/80">
+                      {entry.supportHours.map((hours) => (
+                        <li key={hours}>{hours}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </Reveal>
 
               <div className="md:col-span-8">

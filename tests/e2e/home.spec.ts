@@ -24,6 +24,60 @@ test.describe("portfolio", () => {
     await expect(contact.locator('a[href="https://github.com/probirghoshdev"]')).toBeVisible();
   });
 
+  test("renders the verified Programming Hero experience without inflated reach claims", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const experience = page.locator("#experience");
+
+    await expect(
+      experience.getByRole("heading", { name: "Web Development Instructor" }),
+    ).toBeVisible();
+    await expect(experience.getByText("Programming Hero", { exact: true })).toBeVisible();
+    await expect(experience.getByText("3+ years", { exact: true })).toBeVisible();
+    await expect(experience.getByText("11:00 AM–1:00 PM")).toBeVisible();
+    await expect(experience.getByText("9:00 PM–11:00 PM")).toBeVisible();
+    await expect(
+      experience.getByText(
+        "Conducted dedicated student support sessions to guide learners, answer technical questions, and help students overcome learning challenges.",
+      ),
+    ).toBeVisible();
+    await expect(
+      experience.getByText(
+        "Worked across approximately 7 student batches, each with nearly 5,000 enrolled learners.",
+      ),
+    ).toBeVisible();
+    await expect(experience).not.toContainText("35,000");
+  });
+
+  test("experience content remains readable without horizontal overflow across widths", async ({
+    page,
+  }) => {
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+
+      const experience = page.locator("#experience");
+      await experience.scrollIntoViewIfNeeded();
+
+      await expect(
+        experience.getByRole("heading", { name: "Web Development Instructor" }),
+      ).toBeVisible();
+      await expect(experience.getByText("11:00 AM–1:00 PM")).toBeVisible();
+      await expect(
+        experience.getByText(
+          "Worked across approximately 7 student batches, each with nearly 5,000 enrolled learners.",
+        ),
+      ).toBeVisible();
+
+      const hasHorizontalOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(hasHorizontalOverflow).toBe(false);
+    }
+  });
+
   test("theme toggle switches themes and persists the choice", async ({ page }) => {
     await page.goto("/");
 

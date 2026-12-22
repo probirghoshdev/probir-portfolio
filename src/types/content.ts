@@ -23,6 +23,7 @@ export type ExperienceEntry = {
   role: string;
   organisation: string;
   duration: string;
+  supportHours?: readonly string[];
   highlights: readonly string[];
 };
 
