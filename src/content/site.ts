@@ -64,8 +64,7 @@ export const about = {
     },
     {
       label: "Core stack",
-      value:
-        "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, PostgreSQL, Prisma",
+      value: "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, PostgreSQL, Prisma",
     },
   ],
 } as const;

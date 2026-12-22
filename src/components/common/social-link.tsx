@@ -1,7 +1,8 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { BrandIcon } from "@/components/common/brand-icon";
 import { cn } from "@/lib/utils";
 import type { SocialLink as SocialLinkType } from "@/types/content";
-import { ArrowUpRight } from "lucide-react";
 
 export function SocialLink({ link, className }: { link: SocialLinkType; className?: string }) {
   return (
@@ -16,7 +17,7 @@ export function SocialLink({ link, className }: { link: SocialLinkType; classNam
     >
       <BrandIcon name={link.icon} className="size-3.5" />
       <span>{link.label}</span>
-      <span className="font-mono text-xs text-border transition-colors group-hover:text-accent">
+      <span className="font-mono text-xs text-muted-foreground transition-colors group-hover:text-accent">
         /
       </span>
       <span className="font-mono text-xs">{link.handle}</span>
@@ -24,6 +25,7 @@ export function SocialLink({ link, className }: { link: SocialLinkType; classNam
         aria-hidden="true"
         className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

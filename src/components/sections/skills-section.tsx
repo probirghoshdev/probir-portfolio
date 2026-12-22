@@ -7,13 +7,14 @@ import { skillGroups } from "@/content/site";
 
 export function SkillsSection() {
   return (
-    <Section id="skills">
+    <Section id="skills" aria-labelledby="skills-heading">
       <Container>
         <SectionHeading
+          id="skills-heading"
           index="02"
           label="Skills"
-          title="Technical skills"
-          description="The stack I work in day to day, grouped by where it sits."
+          title="Technical Skills"
+          description="Core technologies, grouped by where they sit in the stack."
         />
 
         <Reveal className="mt-14">
@@ -33,7 +34,7 @@ export function SkillsSection() {
                   {group.items.map((item, itemIndex) => (
                     <Fragment key={item}>
                       {itemIndex > 0 ? (
-                        <span aria-hidden="true" className="text-border">
+                        <span aria-hidden="true" className="text-muted-foreground">
                           /
                         </span>
                       ) : null}

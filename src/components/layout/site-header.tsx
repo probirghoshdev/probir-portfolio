@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Container } from "@/components/common/container";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -6,10 +8,10 @@ import { navigation, profile } from "@/content/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           className="flex items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <span
@@ -24,7 +26,7 @@ export function SiteHeader() {
               {profile.role}
             </span>
           </span>
-        </a>
+        </Link>
 
         <DesktopNav items={navigation} />
 

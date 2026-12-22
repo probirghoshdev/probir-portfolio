@@ -1,5 +1,7 @@
-import type { Project } from "@/types/content";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+
+import type { Project } from "@/types/content";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -23,6 +25,18 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
 
+        {project.image ? (
+          <div className="relative mt-7 aspect-[16/10] overflow-hidden border border-border">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              fill
+              sizes="(min-width: 768px) 60vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+
         {project.links?.live || project.links?.repo ? (
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
             {project.links.live ? (
@@ -34,6 +48,7 @@ export function ProjectCard({ project }: { project: Project }) {
               >
                 Live
                 <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : null}
             {project.links.repo ? (
@@ -45,6 +60,7 @@ export function ProjectCard({ project }: { project: Project }) {
               >
                 Source
                 <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : null}
           </div>

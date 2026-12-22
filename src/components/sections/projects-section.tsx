@@ -9,14 +9,9 @@ export function ProjectsSection() {
   const projects = getProjects();
 
   return (
-    <Section id="projects">
+    <Section id="projects" aria-labelledby="projects-heading">
       <Container>
-        <SectionHeading
-          index="05"
-          label="Projects"
-          title="Projects"
-          description="A place held for work as it ships."
-        />
+        <SectionHeading id="projects-heading" index="05" label="Projects" title="Projects" />
         {projects.length > 0 ? <ProjectList projects={projects} /> : <ProjectsEmptyState />}
       </Container>
     </Section>

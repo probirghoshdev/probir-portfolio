@@ -63,6 +63,7 @@
   --card: #fffdf8;
   --card-foreground: #171717;
   --destructive: #b3261e;
+  color-scheme: light;
 }
 
 .dark {
@@ -88,6 +89,7 @@
   --card: #15171a;
   --card-foreground: #f3f0e8;
   --destructive: #ff6b5e;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -132,26 +134,6 @@
   letter-spacing: -0.02em;
 }
 
-[data-reveal] {
-  transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(0.75rem);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal="pending"] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -175,18 +157,13 @@
   }
 }
 
-@keyframes marker {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marker {
-    transform-origin: left;
-    animation: marker 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -6,9 +6,14 @@ import { experience } from "@/content/site";
 
 export function ExperienceSection() {
   return (
-    <Section id="experience">
+    <Section id="experience" aria-labelledby="experience-heading">
       <Container>
-        <SectionHeading index="03" label="Experience" title="Professional experience" />
+        <SectionHeading
+          id="experience-heading"
+          index="03"
+          label="Experience"
+          title={experience.title}
+        />
 
         <ol className="mt-14 border-t border-border">
           {experience.entries.map((entry) => (

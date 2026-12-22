@@ -17,10 +17,11 @@ export function HeroSection() {
               id="hero-title"
               className="rise rise-late mt-6 font-display text-[clamp(4rem,10vw,9.5rem)] leading-[0.92] text-balance-tight"
             >
-              {profile.name.split(" ").map((part, index) => (
+              {profile.name.split(" ").map((part, index, parts) => (
                 <Fragment key={part}>
                   {index > 0 ? <br /> : null}
                   {part}
+                  {index === parts.length - 1 ? <span className="text-accent">.</span> : null}
                 </Fragment>
               ))}
             </h1>
@@ -50,6 +51,7 @@ export function HeroSection() {
                   className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   {github.handle}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>
             ) : null}

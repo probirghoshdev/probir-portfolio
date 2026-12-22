@@ -14,20 +14,28 @@ export function useActiveSection(ids: readonly string[]) {
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const updateActive = () => {
+      const anchor = window.innerHeight * 0.4;
+      const current = elements.find((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top <= anchor && rect.bottom > anchor;
+      });
 
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] },
-    );
+      setActive(current?.id);
+    };
+
+    const observer = new IntersectionObserver(updateActive, {
+      rootMargin: "-35% 0px -55% 0px",
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+    });
 
     elements.forEach((element) => observer.observe(element));
+    window.addEventListener("resize", updateActive);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateActive);
+    };
   }, [key]);
 
   return active;

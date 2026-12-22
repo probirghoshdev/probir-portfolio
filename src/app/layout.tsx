@@ -3,6 +3,7 @@ import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/goo
 import { SkipLink } from "@/components/layout/skip-link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { MotionProvider } from "@/components/common/motion-provider";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { SITE_URL, personJsonLd, siteDescription, siteTitle } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -65,10 +66,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
         <ThemeProvider>
-          <SkipLink />
-          <SiteHeader />
-          {children}
-          <SiteFooter />
+          <MotionProvider>
+            <SkipLink />
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -8,9 +8,15 @@ import { ArrowUpRight } from "lucide-react";
 
 export function ContactSection() {
   return (
-    <Section id="contact">
+    <Section id="contact" aria-labelledby="contact-heading">
       <Container>
-        <SectionHeading index="06" label="Contact" title="Let's connect." />
+        <SectionHeading
+          id="contact-heading"
+          index="06"
+          label="Contact"
+          title="Let's Connect."
+          description="Find me on LinkedIn or explore my code on GitHub."
+        />
 
         <ul className="mt-14 border-t border-border">
           {socialLinks.map((link) => (
@@ -38,6 +44,7 @@ export function ContactSection() {
                     aria-hidden="true"
                     className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
                   />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </Reveal>
             </li>

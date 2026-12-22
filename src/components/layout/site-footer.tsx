@@ -26,7 +26,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {item.label}
                     </a>
@@ -38,7 +38,7 @@ export function SiteFooter() {
             <ul className="flex flex-col gap-2">
               {socialLinks.map((link) => (
                 <li key={link.href}>
-                  <SocialLink link={link} />
+                  <SocialLink link={link} className="min-h-11" />
                 </li>
               ))}
             </ul>
@@ -49,7 +49,7 @@ export function SiteFooter() {
               © {currentYear} {profile.name}
             </p>
             <p className="font-mono">
-              Built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui.
+              Built with Next.js, TypeScript, Tailwind CSS, Motion, and shadcn/ui.
             </p>
           </div>
         </div>

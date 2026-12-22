@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types/content";
 
 export function DesktopNav({ items }: { items: readonly NavItem[] }) {
-  const active = useActiveSection(items.map((item) => item.href.slice(1)));
+  const active = useActiveSection(items.map((item) => item.href.replace(/^\/?#/, "")));
 
   return (
     <nav aria-label="Sections" className="hidden lg:block">
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
-          const isActive = active === item.href.slice(1);
+          const sectionId = item.href.replace(/^\/?#/, "");
+          const isActive = active === sectionId;
 
           return (
             <li key={item.href}>
@@ -27,7 +28,7 @@ export function DesktopNav({ items }: { items: readonly NavItem[] }) {
                   aria-hidden="true"
                   className={cn(
                     "font-mono text-[0.6rem] tracking-[0.1em] transition-colors",
-                    isActive ? "text-accent" : "text-border group-hover:text-muted-foreground",
+                    isActive ? "text-accent" : "text-muted-foreground group-hover:text-foreground",
                   )}
                 >
                   {item.index}

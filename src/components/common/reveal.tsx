@@ -1,44 +1,54 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { m, useAnimationControls } from "motion/react";
+
+import { EASE_OUT, REVEAL_DURATION, REVEAL_OFFSET } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-export function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const elementRef = useRef<HTMLDivElement>(null);
+  const controls = useAnimationControls();
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
+    const element = elementRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (element.getBoundingClientRect().top <= window.innerHeight * 0.92) return;
 
-    element.dataset.reveal = "pending";
+    controls.set({ opacity: 0, y: REVEAL_OFFSET });
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            element.dataset.reveal = "shown";
-            observer.disconnect();
-          }
-        }
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+
+        void controls.start({
+          opacity: 1,
+          y: 0,
+          transition: { duration: REVEAL_DURATION, ease: EASE_OUT, delay },
+        });
+        observer.disconnect();
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [controls, delay]);
 
   return (
-    <div ref={ref} data-reveal="shown" className={cn(className)}>
+    <m.div ref={elementRef} animate={controls} className={cn(className)}>
       {children}
-    </div>
+    </m.div>
   );
 }

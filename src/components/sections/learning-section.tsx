@@ -6,9 +6,10 @@ import { learning } from "@/content/site";
 
 export function LearningSection() {
   return (
-    <Section id="learning">
+    <Section id="learning" aria-labelledby="learning-heading">
       <Container>
         <SectionHeading
+          id="learning-heading"
           index="04"
           label="Learning"
           title={learning.title}
@@ -40,7 +41,7 @@ export function LearningSection() {
               Learning notes coming soon.
             </p>
             <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
-              What I am studying right now will be documented here as it is finished, not before.
+              Current learning focus will be added here when it is ready.
             </p>
           </Reveal>
         )}
