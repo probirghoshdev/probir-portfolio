@@ -1,1 +1,192 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans);
+  --font-display: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-instrument-serif);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-code: var(--code-bg);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+}
+
+:root {
+  --background: #f4f1e9;
+  --surface: #fffdf8;
+  --surface-raised: #ffffff;
+  --foreground: #171717;
+  --muted: #ece7dc;
+  --muted-foreground: #62605a;
+  --border: #d8d2c5;
+  --input: #d8d2c5;
+  --accent: #b93b1d;
+  --accent-hover: #9f3117;
+  --accent-foreground: #fff8f2;
+  --ring: #8f2d16;
+  --code-bg: #ece7dc;
+  --popover: #fffdf8;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #f4f1e9;
+  --secondary: #ece7dc;
+  --secondary-foreground: #171717;
+  --card: #fffdf8;
+  --card-foreground: #171717;
+  --destructive: #b3261e;
+}
+
+.dark {
+  --background: #0c0d0f;
+  --surface: #15171a;
+  --surface-raised: #1c1f23;
+  --foreground: #f3f0e8;
+  --muted: #1c1f23;
+  --muted-foreground: #a3a8af;
+  --border: #2c3036;
+  --input: #2c3036;
+  --accent: #ff5a36;
+  --accent-hover: #ff7654;
+  --accent-foreground: #160906;
+  --ring: #ff8e73;
+  --code-bg: #101215;
+  --popover: #1c1f23;
+  --popover-foreground: #f3f0e8;
+  --primary: #f3f0e8;
+  --primary-foreground: #0c0d0f;
+  --secondary: #1c1f23;
+  --secondary-foreground: #f3f0e8;
+  --card: #15171a;
+  --card-foreground: #f3f0e8;
+  --destructive: #ff6b5e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+[data-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.85rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .rise-late {
+    animation-delay: 120ms;
+  }
+  .rise-later {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes marker {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker {
+    transform-origin: left;
+    animation: marker 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  }
+}
